@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Shop</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 30px auto; padding: 0 15px; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 30px; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        th { background-color: #f4f4f4; }
+        form { margin-bottom: 20px; display: flex; gap: 10px; }
+        input { padding: 6px; }
+        .error { color: #b00020; font-style: italic; }
+    </style>
+</head>
+<body>
+
+<h2>Our Products (Local DB)</h2>
+
+<form action="/add" method="post">
+    <input type="text" name="name" placeholder="Product name" required>
+    <input type="number" step="0.01" name="price" placeholder="Price" required>
+    <input type="text" name="description" placeholder="Description">
+    <button type="submit">Add Product</button>
+</form>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Price</th>
+        <th>Description</th>
+        <th>Action</th>
+    </tr>
+    <tr th:each="p : ${ourProducts}">
+        <td th:text="${p.id}"></td>
+        <td th:text="${p.name}"></td>
+        <td th:text="${p.price}"></td>
+        <td th:text="${p.description}"></td>
+        <td><a th:href="@{/delete/{id}(id=${p.id})}">Delete</a></td>
+    </tr>
+</table>
+
+<h2>External Supplier Products (Partner REST API)</h2>
+
+<p class="error" th:if="${partnerError}">
+    Partner API is currently unavailable. Showing local products only.
+</p>
+
+<table th:unless="${partnerError}">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Price</th>
+        <th>Description</th>
+    </tr>
+    <tr th:each="p : ${externalProducts}">
+        <td th:text="${p.id}"></td>
+        <td th:text="${p.name}"></td>
+        <td th:text="${p.price}"></td>
+        <td th:text="${p.description}"></td>
+    </tr>
+</table>
+
+</body>
+</html>
