@@ -9,8 +9,8 @@ Simple Spring Boot web application demonstrating REST API integration between tw
 
 ### Team Partner
 - **Partner Student ID:** 73687
-- **Partner Repository:** https://github.com/73687/tech-store-73687
-- **Partner API:** `GET /api/products`
+- **Partner Live App:** https://tech-store-73687.onrender.com
+- **Partner API:** https://tech-store-73687.onrender.com/api/products
 
 ## Tech Stack
 - Java 17, Spring Boot, Maven
